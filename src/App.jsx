@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 import Hero from "./sections/Hero";
 import About from "./sections/About";
 
-import Projects from "./sections/ProjectsTemp";
+import Projects from "./sections/projects";
 import Education from "./sections/Education";
 import Experience from "./sections/Experience";
 
