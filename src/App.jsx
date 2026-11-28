@@ -1,14 +1,14 @@
 
-import Navbar from "./components/Navbar";
+import Navbar from "./components/navbar";
 import Footer from "./components/Footer";
 
 import Hero from "./sections/Hero";
 import About from "./sections/About";
-import Skills from "./sections/Skills";
-import Projects from "./sections/Projects";
+
+import Projects from "./sections/ProjectsTemp";
 import Education from "./sections/Education";
 import Experience from "./sections/Experience";
-import Contact from "./sections/Contact";
+
 
 function App() {
   return (
@@ -22,7 +22,7 @@ function App() {
         <Projects />
         <Education />
         <Experience />
-        <Contact />
+        
       </main>
 
       <Footer />

@@ -54,11 +54,7 @@ function Navbar() {
             Explore Projects
           </a>
 
-          <a href="/resume.pdf" download
-            className="bg-gold text-forest px-5 py-3
-            rounded-full text-sm font-bold">
-            Resume
-          </a>
+          
         </div>
 
         {/* Mobile Toggle */}

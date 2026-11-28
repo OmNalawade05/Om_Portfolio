@@ -1,6 +1,8 @@
 
-import { ArrowDown, Download, Code } from "lucide-react";
+import { ArrowDown, Download } from "lucide-react";
 import { motion } from "motion/react";
+import { FaGithub, FaLinkedinIn } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 import profileImage from "../assets/images/profile.jpeg";
 
 function Hero() {
@@ -29,6 +31,13 @@ function Hero() {
       y: 0,
       transition: { duration: 0.7, ease: "easeOut" },
     },
+  };
+
+  // Smooth and subtle floating animation
+  const floatTransition = {
+    duration: 5,
+    repeat: Infinity,
+    ease: "easeInOut",
   };
 
   return (
@@ -109,7 +118,6 @@ function Hero() {
             transition={{ delay: 0.45 }}
             className="flex flex-wrap gap-4"
           >
-            {/* Projects Button */}
             <motion.a
               href="#featured-projects"
               animate={{ y: [0, -7, 0] }}
@@ -125,10 +133,9 @@ function Hero() {
               <ArrowDown size={18} />
             </motion.a>
 
-            {/* Resume Button */}
             <motion.a
               href="/resume.pdf"
-              download
+              download="Om_Nalawade_Resume.pdf"
               animate={{ y: [0, -7, 0] }}
               transition={{
                 duration: 2.5,
@@ -167,16 +174,17 @@ function Hero() {
         >
           <div className="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
 
-            {/* Yellow Circle */}
-            <motion.div
-              animate={{ scale: [1, 1.04, 1] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute w-[82%] h-[82%] rounded-full bg-gradient-to-tr from-gold to-yellow-200 shadow-xl"
-            />
+            
+            {/* Yellow Circle with Glow */}
+<motion.div
+  animate={{ scale: [1, 1.04, 1] }}
+  transition={{
+    duration: 4,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+  className="absolute w-[82%] h-[82%] rounded-full bg-gradient-to-tr from-gold to-yellow-200 shadow-[0_0_75px_rgba(250,204,21,0.55)]"
+/>
 
             {/* Outer Ring */}
             <div className="absolute w-[94%] h-[94%] rounded-full border-2 border-gold/30" />
@@ -195,61 +203,78 @@ function Hero() {
               />
             </motion.div>
 
-            {/* Floating Code Badge */}
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
+            {/* RESUME - TOP LEFT BORDER */}
+            <motion.a
+              href="/resume.pdf"
+              download="Om_Nalawade_Resume.pdf"
+              aria-label="Download Resume"
+              animate={{ y: [0, -7, 0] }}
               transition={{
-                duration: 3,
+                duration: 2.5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute -top-2 left-6 bg-white px-4 py-3 rounded-2xl shadow-lg font-bold flex gap-2"
+              whileHover={{ scale: 1.06 }}
+              className="absolute top-[4%] left-[1%] z-20 bg-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 font-bold text-sm text-forest will-change-transform"
             >
-              <Code className="text-gold" />
-              &lt;/&gt;
-            </motion.div>
+              <Download size={21} className="text-gold" />
+              Resume
+            </motion.a>
 
-            {/* Floating Time Badge */}
-            <motion.div
-              animate={{ y: [0, 10, 0] }}
+            {/* GITHUB - TOP RIGHT BORDER */}
+            <motion.a
+              href="https://github.com/OmNalawade05"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              animate={{ y: [0, -7, 0] }}
               transition={{
-                duration: 3.5,
+                duration: 2.5,
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute top-16 -right-2 bg-forest text-cream px-4 py-3 rounded-2xl shadow-lg font-mono text-sm"
+              whileHover={{ scale: 1.06 }}
+              className="absolute top-[21%] right-[-13%] z-20 bg-forest text-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 font-bold text-sm will-change-transform"
             >
-              <span className="text-gold">Time:</span> O(1)
-            </motion.div>
+              <FaGithub size={22} />
+              GitHub
+            </motion.a>
 
-            {/* Floating Solution Badge */}
-            <motion.div
-              animate={{ y: [0, -8, 0] }}
+            {/* LINKEDIN - BOTTOM LEFT BORDER */}
+            <motion.a
+              href="https://www.linkedin.com/in/om-nalawade-b944822b0?utm_source=share_via&utm_content=profile&utm_medium=member_ios"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              animate={{ y: [0, -7, 0] }}
               transition={{
-                duration: 4,
+                duration: 2.5,
                 repeat: Infinity,
                 ease: "easeInOut",
-                delay: 0.5,
               }}
-              className="absolute bottom-16 -left-4 bg-white px-4 py-3 rounded-2xl shadow-lg font-mono text-xs"
+              whileHover={{ scale: 1.06 }}
+              className="absolute bottom-[21%] left-[-13%] z-20 bg-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 font-bold text-sm text-forest will-change-transform"
             >
-              <span className="text-gold">class</span>
-              {" "}Solution {"{}"}
-            </motion.div>
+              <FaLinkedinIn size={22} className="text-[#0A66C2]" />
+              LinkedIn
+            </motion.a>
 
-            {/* College Badge */}
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
+            {/* GMAIL - BOTTOM RIGHT BORDER */}
+            <motion.a
+              href="mailto:omnalawade.24@gmail.com"
+              aria-label="Send Email"
+              animate={{ y: [0, -7, 0] }}
               transition={{
-                duration: 3.5,
+                duration: 2.5,
                 repeat: Infinity,
                 ease: "easeInOut",
-                delay: 0.7,
               }}
-              className="absolute -bottom-4 right-2 bg-white rounded-full px-5 py-3 shadow-lg text-xs font-bold"
+              whileHover={{ scale: 1.06 }}
+              className="absolute bottom-[4%] right-[1%] z-20 bg-white px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 font-bold text-sm text-forest will-change-transform"
             >
-              KIT College of Engineering
-            </motion.div>
+              <SiGmail size={22} color="#EA4335" />
+              Gmail
+            </motion.a>
 
           </div>
         </motion.div>
